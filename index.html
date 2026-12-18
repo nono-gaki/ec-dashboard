@@ -470,6 +470,59 @@ body { font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI',sa
   .freee-item-tbl th, .freee-item-tbl td { font-size:11px !important; padding:5px 3px !important; overflow-wrap:anywhere; }
   .freee-item-tbl th:nth-child(4), .freee-item-tbl td:nth-child(4) { display:none; }
 }
+/* ===== 設定画面 ===== */
+.cfg-overlay { position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:1000; display:flex; align-items:flex-start; justify-content:center; padding:40px 16px; overflow-y:auto; }
+.cfg-overlay[hidden] { display:none !important; }
+.cfg-dialog { background:var(--surface); border-radius:12px; width:100%; max-width:860px; box-shadow:0 20px 50px rgba(0,0,0,.25); display:flex; flex-direction:column; max-height:calc(100vh - 80px); }
+.cfg-head { display:flex; align-items:center; justify-content:space-between; padding:14px 18px 0; }
+.cfg-title { font-size:15px; font-weight:700; }
+.cfg-x { border:none; background:none; font-size:22px; line-height:1; color:var(--text-muted); cursor:pointer; padding:4px 8px; }
+.cfg-tabs { display:flex; gap:2px; padding:8px 14px 0; border-bottom:1px solid var(--border); overflow-x:auto; scrollbar-width:none; }
+.cfg-tab { border:none; background:none; padding:8px 12px; font-size:12px; font-family:inherit; color:var(--text-muted); cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; }
+.cfg-tab.active { color:var(--blue); border-bottom-color:var(--blue); font-weight:600; }
+.cfg-body { padding:14px 18px; overflow-y:auto; flex:1; }
+.cfg-help { font-size:11.5px; line-height:1.7; color:var(--text-secondary); background:var(--bg); border-radius:8px; padding:10px 12px; margin-bottom:12px; }
+.cfg-fy { border:1px solid var(--border); border-radius:10px; margin-bottom:12px; overflow:hidden; }
+.cfg-fy.current { border-color:var(--blue); }
+.cfg-fy-head { display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--bg); flex-wrap:wrap; }
+.cfg-fy-name { font-weight:700; font-size:14px; }
+.cfg-fy-range { font-size:11px; color:var(--text-muted); }
+.cfg-badge { font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; background:var(--blue); color:#fff; }
+.cfg-fy-actions { margin-left:auto; display:flex; gap:6px; }
+.cfg-mini { font-size:11px; padding:4px 10px; border:1px solid var(--border); border-radius:6px; background:var(--surface); cursor:pointer; font-family:inherit; color:var(--text-secondary); }
+.cfg-mini:hover { border-color:var(--blue); color:var(--blue); }
+.cfg-mini.danger:hover { border-color:var(--red); color:var(--red); }
+.cfg-row { display:grid; grid-template-columns:150px 1fr; gap:10px; align-items:start; padding:9px 12px; border-top:1px solid var(--border); }
+.cfg-row-label { font-size:12px; font-weight:600; padding-top:7px; }
+.cfg-row-label small { display:block; font-weight:400; font-size:10px; color:var(--text-muted); }
+.cfg-row input { width:100%; box-sizing:border-box; font-size:12px; border:1px solid var(--border); border-radius:6px; padding:7px 10px; font-family:inherit; color:var(--text-primary); }
+.cfg-row input:focus { border-color:var(--blue); outline:none; }
+.cfg-row.key { background:#F5F8FF; }
+.cfg-st { font-size:11px; margin-top:4px; min-height:0; }
+.cfg-st.ok { color:var(--green); } .cfg-st.ng { color:var(--red); } .cfg-st.info { color:var(--text-muted); }
+.cfg-add { width:100%; padding:10px; border:1px dashed var(--border); border-radius:10px; background:none; color:var(--text-secondary); font-family:inherit; font-size:12px; cursor:pointer; }
+.cfg-add:hover { border-color:var(--blue); color:var(--blue); }
+.cfg-foot { border-top:1px solid var(--border); padding:12px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+.cfg-pw { display:flex; gap:8px; align-items:center; }
+.cfg-pw input[type=password] { font-size:12px; border:1px solid var(--border); border-radius:6px; padding:7px 10px; font-family:inherit; width:160px; }
+.cfg-pw label { font-size:11px; color:var(--text-muted); display:flex; gap:4px; align-items:center; white-space:nowrap; }
+.cfg-foot-right { display:flex; gap:8px; align-items:center; }
+.cfg-cancel { font-size:12px; padding:7px 14px; border:1px solid var(--border); border-radius:6px; background:var(--surface); cursor:pointer; font-family:inherit; }
+.cfg-foot-note { width:100%; font-size:10px; color:var(--text-muted); }
+#cfg-save-msg { font-size:11px; }
+.cfg-btbl { width:100%; border-collapse:collapse; font-size:11.5px; }
+.cfg-btbl th, .cfg-btbl td { padding:5px 8px; border-bottom:1px solid var(--border); text-align:right; white-space:nowrap; }
+.cfg-btbl th:first-child, .cfg-btbl td:first-child { text-align:left; }
+.cfg-btbl thead th { font-size:10.5px; color:var(--text-muted); font-weight:500; }
+.cfg-btbl tfoot td { font-weight:700; border-top:2px solid var(--border); }
+.cfg-src-sheet { color:var(--green); font-size:9px; } .cfg-src-fb { color:var(--amber); font-size:9px; }
+@media(max-width:600px){
+  .cfg-overlay { padding:0; }
+  .cfg-dialog { max-height:100vh; height:100vh; border-radius:0; }
+  .cfg-row { grid-template-columns:1fr; gap:4px; }
+  .cfg-row-label { padding-top:0; }
+  .cfg-pw input[type=password] { width:130px; }
+}
 </style>
 
   <!-- file://制限チェック -->
@@ -519,45 +572,65 @@ body { font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI',sa
 
 <div class="main">
 
-  <!-- CONFIG（EC・営業共通） -->
-  <div class="config-panel" id="config-panel">
-    <div style="font-size:13px;font-weight:600;margin-bottom:4px">API・目標値設定</div>
-    <div class="config-item" style="max-width:400px;margin-bottom:12px"><label>Google Sheets APIキー（共通）</label><input type="password" id="cfg-apikey"></div>
-
-    <div style="font-size:12px;font-weight:600;color:var(--blue);margin:12px 0 4px;border-top:1px solid var(--border);padding-top:12px">EC事業 設定</div>
-    <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">年度ごとにスプレッドシートIDを登録します。空欄の年度はスキップされます。</div>
-    <div id="cfg-ec-sheets-list"></div>
-    <button type="button" onclick="addFyRow('ec')" class="fy-add-btn">＋ 年度を追加</button>
-
-
-    <div style="font-size:12px;font-weight:600;color:var(--blue);margin:16px 0 4px;border-top:1px solid var(--border);padding-top:12px">営業 設定</div>
-    <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">年度ごとにスプレッドシートIDを登録します。空欄の年度はスキップされます。</div>
-    <div id="cfg-sales-sheets-list"></div>
-    <button type="button" onclick="addFyRow('sales')" class="fy-add-btn">＋ 年度を追加</button>
-
-
-    <div style="font-size:12px;font-weight:600;color:var(--blue);margin:16px 0 4px;border-top:1px solid var(--border);padding-top:12px">その他工事 設定</div>
-    <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">年度ごとにスプレッドシートIDを登録します。空欄の年度はスキップされます。</div>
-    <div id="cfg-construction-sheets-list"></div>
-    <button type="button" onclick="addFyRow('construction')" class="fy-add-btn">＋ 年度を追加</button>
-
-
-    <div style="font-size:12px;font-weight:600;color:var(--blue);margin:16px 0 4px;border-top:1px solid var(--border);padding-top:12px">ガリレイ工事 設定</div>
-    <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">年度ごとにスプレッドシートIDを登録します。空欄の年度はスキップされます。</div>
-    <div id="cfg-galilei-sheets-list"></div>
-    <button type="button" onclick="addFyRow('galilei')" class="fy-add-btn">＋ 年度を追加</button>
-
-
-    <div style="font-size:12px;font-weight:600;color:var(--blue);margin:16px 0 4px;border-top:1px solid var(--border);padding-top:12px">勤怠 設定（HRMOS連携）</div>
-    <div class="config-grid">
-      <div class="config-item"><label>早期注意ライン（時:分・月換算）</label><input type="text" id="cfg-hrmos-monthly-limit" placeholder="30:00"></div>
-      <div class="config-item"><label>非表示にする氏名・雇用形態（カンマ区切り）</label><input type="text" id="cfg-hrmos-exclude-employments" placeholder="取締役,野々垣,渡辺"></div>
+  <!-- 設定画面 -->
+  <div class="cfg-overlay" id="config-panel" hidden onclick="if(event.target===this)closeConfig()">
+    <div class="cfg-dialog" role="dialog" aria-label="設定">
+      <div class="cfg-head">
+        <div class="cfg-title">設定</div>
+        <button type="button" class="cfg-x" onclick="closeConfig()" aria-label="閉じる">×</button>
+      </div>
+      <div class="cfg-tabs">
+        <button type="button" class="cfg-tab active" data-t="fy" onclick="cfgTab('fy')">年度とスプレッドシート</button>
+        <button type="button" class="cfg-tab" data-t="budget" onclick="cfgTab('budget')">予算の確認</button>
+        <button type="button" class="cfg-tab" data-t="hrmos" onclick="cfgTab('hrmos')">勤怠</button>
+        <button type="button" class="cfg-tab" data-t="other" onclick="cfgTab('other')">その他</button>
+      </div>
+      <div class="cfg-body">
+        <!-- 年度とスプレッドシート -->
+        <div class="cfg-pane" data-p="fy">
+          <div class="cfg-help">
+            新しい年度が始まったら<b>「＋ 次の年度を追加」</b>を押して、その年度の<b>予算管理表のURLを貼り付ける</b>だけでOKです。<br>
+            各事業の実績ファイルは、前年度と同じファイルを使い続ける場合は<b>空欄のまま</b>で大丈夫です（ファイルを新しくした年度だけURLを入れてください）。
+          </div>
+          <button type="button" class="cfg-add" style="margin-bottom:12px" onclick="cfgAddFy()">＋ 次の年度を追加</button>
+          <div id="cfg-fy-list"></div>
+        </div>
+        <!-- 予算の確認 -->
+        <div class="cfg-pane" data-p="budget" hidden>
+          <div class="cfg-help">予算管理表から読み込んだ月別予算です（税別）。<span class="cfg-src-sheet">●</span>は予算管理表の値、<span class="cfg-src-fb">○</span>は予算管理表が未設定のため年間目標÷12で計算している月です。</div>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+            <select id="cfg-budget-fy" class="date-input" onchange="cfgRenderBudget()"></select>
+            <button type="button" class="preset-btn" onclick="cfgReloadBudget(this)">予算管理表を読み直す</button>
+            <span id="cfg-budget-msg" style="font-size:11px;color:var(--text-muted)"></span>
+          </div>
+          <div id="cfg-budget-table" style="overflow-x:auto"></div>
+        </div>
+        <!-- 勤怠 -->
+        <div class="cfg-pane" data-p="hrmos" hidden>
+          <div class="config-grid" style="margin-top:0">
+            <div class="config-item"><label>早期注意ライン（時:分・月換算）</label><input type="text" id="cfg-hrmos-monthly-limit" placeholder="30:00"></div>
+            <div class="config-item"><label>非表示にする氏名・雇用形態（カンマ区切り）</label><input type="text" id="cfg-hrmos-exclude-employments" placeholder="取締役,野々垣,渡辺"></div>
+          </div>
+          <div class="cfg-help" style="margin-top:10px">※36協定の原則上限（月45時間換算）と過労死ライン（単月100時間 / 2〜6ヶ月平均80時間）は自動で判定されます。<br>※HRMOSのAPIキーはNetlifyの環境変数（HRMOS_SECRET_KEY / HRMOS_COMPANY_URL）で管理しています。</div>
+        </div>
+        <!-- その他 -->
+        <div class="cfg-pane" data-p="other" hidden>
+          <div class="config-item" style="max-width:420px"><label>Google Sheets APIキー</label><input type="password" id="cfg-apikey" autocomplete="off"></div>
+        </div>
+      </div>
+      <div class="cfg-foot">
+        <div class="cfg-pw">
+          <input type="password" id="cfg-admin-pw" placeholder="管理パスワード" autocomplete="off">
+          <label><input type="checkbox" id="cfg-admin-remember"> この端末で記憶</label>
+        </div>
+        <div class="cfg-foot-right">
+          <span id="cfg-save-msg"></span>
+          <button type="button" class="cfg-cancel" onclick="closeConfig()">閉じる</button>
+          <button type="button" class="config-save" style="margin-top:0" onclick="saveConfig()">保存</button>
+        </div>
+        <div class="cfg-foot-note">管理パスワードを入れて保存すると、PC・スマホなど全ての端末に反映されます（空欄の場合はこの端末だけに保存）。</div>
+      </div>
     </div>
-    <div style="font-size:11px;color:var(--text-muted);margin-top:6px">※上記は早期注意ラインのみの設定です。36協定の原則上限（月45時間換算）と過労死ライン（単月100時間 / 2〜6ヶ月平均80時間）は労基法の基準として自動判定されます。</div>
-
-    <div style="font-size:11px;color:var(--text-muted);margin-top:2px">※HRMOSのAPIキーはここではなく、Netlifyの環境変数（HRMOS_SECRET_KEY / HRMOS_COMPANY_URL）で管理しています。</div>
-
-    <button class="config-save" onclick="saveConfig()" style="margin-top:16px">保存して再読み込み</button>
   </div>
 
   <div id="page-budget-group">
@@ -1992,22 +2065,184 @@ function getAnnualTargets(cat, fromYM, toYM) {
   return (FY_TARGETS[fy] && FY_TARGETS[fy][cat]) || FY_TARGETS['2025'][cat] || {};
 }
 
+
+// ==================== 月別予算（予算管理表から読み込み） ====================
+// MONTHLY_BUDGETS[cat]['YYYY-MM'] = { sales, profit }（税別）
+let MONTHLY_BUDGETS = { sales:{}, construction:{}, galilei:{}, ec:{} };
+let BUDGET_STATUS = {};   // fy -> { ok, title, tabs:{cat:タブ名}, months:{cat:月数}, error }
+try { const _bc = JSON.parse(localStorage.getItem('lm_budget_cache') || 'null'); if (_bc && _bc.data) { MONTHLY_BUDGETS = _bc.data; BUDGET_STATUS = _bc.status || {}; } } catch(e) {}
+
+const BUDGET_CAT_LABEL = { sales:'営業', construction:'その他工事', galilei:'ガリレイ工事', ec:'EC' };
+const budgetNum = v => { const n = Number(String(v ?? '').normalize('NFKC').replace(/[^\d.-]/g, '')); return isFinite(n) ? n : 0; };
+const budgetYM = v => { const m = String(v ?? '').normalize('NFKC').match(/(\d{4})\D+(\d{1,2})/); return m ? `${m[1]}-${String(m[2]).padStart(2,'0')}` : ''; };
+
+// 予算管理表の中から各事業のタブを探す（タブ名に「営業」「その他工事」「ガリレイ」「EC」を含むもの。「全体」は除外）
+function pickBudgetTabs(titles, fy) {
+  const want = `${Number(fy) + 1}年度`;
+  const rules = [
+    ['galilei', t => /ガリレイ/.test(t)],
+    ['construction', t => /その他工事/.test(t) || (/工事/.test(t) && !/ガリレイ/.test(t))],
+    ['sales', t => /営業/.test(t)],
+    ['ec', t => /EC/i.test(t.normalize('NFKC'))],
+  ];
+  const tabs = {};
+  rules.forEach(([cat, test]) => {
+    const cands = titles.filter(t => !/全体/.test(t) && test(t) && !Object.values(tabs).includes(t));
+    if (cands.length) tabs[cat] = cands.find(t => t.includes(want)) || cands[0];
+  });
+  return tabs;
+}
+
+// 予算表1枚（タブ）から月ごとの売上予算・粗利予算を読む
+function parseBudgetTab(rows) {
+  const out = {};
+  const hi = rows.findIndex(r => (r || []).some(c => /売上予算|粗利予算/.test(String(c || ''))));
+  if (hi < 0) return out;
+  const head = rows[hi].map(c => String(c || ''));
+  const sCol = head.findIndex(c => /売上予算/.test(c));
+  const pCol = head.findIndex(c => /粗利予算/.test(c));
+  for (let i = hi + 1; i < rows.length; i++) {
+    const r = rows[i] || [];
+    const ym = budgetYM(r[0]);
+    if (!ym) continue;
+    out[ym] = { sales: sCol >= 0 ? budgetNum(r[sCol]) : null, profit: pCol >= 0 ? budgetNum(r[pCol]) : null };
+  }
+  return out;
+}
+
+async function readBudgetFile(apiKey, sheetId, fy) {
+  const metaRes = await fetchWithRetry(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}?key=${apiKey}&fields=properties.title,sheets.properties.title`);
+  if (!metaRes.ok) throw new Error(metaRes.status === 404 ? 'ファイルが見つかりません（URLを確認してください）' : metaRes.status === 403 ? '閲覧権限がありません（共有設定を「リンクを知っている全員」にしてください）' : `読み込みエラー（${metaRes.status}）`);
+  const meta = await metaRes.json();
+  const titles = (meta.sheets || []).map(s => s.properties.title);
+  const tabs = pickBudgetTabs(titles, fy);
+  const cats = Object.keys(tabs);
+  const data = {};
+  if (cats.length) {
+    const q = n => "'" + n.replace(/'/g, "''") + "'";
+    const res = await fetchSheetBatch(apiKey, sheetId, cats.map(cat => `${q(tabs[cat])}!A1:L40`));
+    cats.forEach((cat, i) => { data[cat] = parseBudgetTab(res[i] || []); });
+  }
+  return { title: (meta.properties || {}).title || '', tabs, data };
+}
+
+let _budgetLoading = null;
+function loadBudgetSheets() {
+  if (_budgetLoading) return _budgetLoading;
+  _budgetLoading = (async () => {
+    const cfg = getConfig();
+    const next = { sales:{}, construction:{}, galilei:{}, ec:{} }, status = {};
+    for (const row of cfg.fy_settings) {
+      const id = cfgExtractId(row.budget);
+      if (!id) continue;
+      try {
+        const r = await readBudgetFile(cfg.apiKey, id, row.fy);
+        const months = {};
+        Object.entries(r.data).forEach(([cat, m]) => { Object.assign(next[cat], m); months[cat] = Object.keys(m).length; });
+        status[row.fy] = { ok:true, title:r.title, tabs:r.tabs, months };
+      } catch(e) {
+        status[row.fy] = { ok:false, error:e.message };
+      }
+    }
+    MONTHLY_BUDGETS = next; BUDGET_STATUS = status;
+    try { localStorage.setItem('lm_budget_cache', JSON.stringify({ data:next, status, at:Date.now() })); } catch(e) {}
+    // 目標値を使っている画面を描き直す
+    [[() => ecLoaded, renderDashboard], [() => salesLoaded, renderSalesDashboard], [() => constructionLoaded, renderConstructionDashboard], [() => galileiLoaded, renderGalileiDashboard]]
+      .forEach(([ok, fn]) => { try { if (ok()) fn(); } catch(e) { console.warn(e); } });
+    try { if (!document.getElementById('page-ai').hidden) renderAiAnalysis(); } catch(e) {}
+  })().finally(() => { _budgetLoading = null; });
+  return _budgetLoading;
+}
+
+function fyOfYM(ym) { const [y, m] = ym.split('-').map(Number); return String(m >= 10 ? y : y - 1); }
+function ymList(from, to) {
+  const out = []; if (!from || !to) return out;
+  let [y, m] = from.split('-').map(Number); const [ty, tm] = to.split('-').map(Number);
+  while ((y < ty || (y === ty && m <= tm)) && out.length < 240) { out.push(`${y}-${String(m).padStart(2,'0')}`); m++; if (m > 12) { m = 1; y++; } }
+  return out;
+}
+// 1か月分の目標（予算管理表にあればその値、なければ年間目標÷12）
+// kind: 'sales'（売上）| 'profit'（粗利）
+function getMonthTarget(cat, kind, ym) {
+  const b = MONTHLY_BUDGETS[cat] && MONTHLY_BUDGETS[cat][ym];
+  if (b && b[kind] != null) return b[kind];
+  if (cat === 'ec' && kind === 'sales') return 0; // ECの年間「販売数」目標は件数なので金額目標には使わない
+  const a = ((FY_TARGETS[fyOfYM(ym)] || FY_TARGETS['2025'])[cat]) || {};
+  return (a[kind === 'sales' ? 'salesTarget' : 'profitTarget'] || 0) / 12;
+}
+function isBudgetFromSheet(cat, kind, ym) { const b = MONTHLY_BUDGETS[cat] && MONTHLY_BUDGETS[cat][ym]; return !!(b && b[kind] != null); }
+// 期間の目標合計。期間が指定されていない（全期間など）場合は今年度の月平均×月数
+function getPeriodTarget(cat, kind, from, to, fallbackMonths) {
+  if (from && to) return ymList(from, to).reduce((a, ym) => a + getMonthTarget(cat, kind, ym), 0);
+  const fy = Number(detectFy(from, to));
+  const year = ymList(`${fy}-10`, `${fy+1}-09`).reduce((a, ym) => a + getMonthTarget(cat, kind, ym), 0);
+  return year / 12 * (fallbackMonths || 12);
+}
+function curYMdash() { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`; }
+// ==================== END 月別予算 ====================
+
 // 後方互換のため残す（旧名）
 function getFyTargets(cat, fromYM, toYM) { return getAnnualTargets(cat, fromYM, toYM); }
 
-function getConfig() {
-  try {
-    const s = localStorage.getItem('kpi_config');
-    if (!s) return {...DEFAULT_CONFIG};
-    const stored = JSON.parse(s);
-    const merged = {...DEFAULT_CONFIG, ...stored};
-    // FYリストはDEFAULTとマージ（storedが空配列なら DEFAULT で補完）
-    ['ec_sheets','sales_sheets','construction_sheets','galilei_sheets'].forEach(key => {
-      if (!stored[key] || !stored[key].length) merged[key] = DEFAULT_CONFIG[key];
+// ==================== 設定（年度ごとのスプレッドシート） ====================
+// fy_settings: [{ fy:'2026', budget:'予算管理表ID', ec:'', sales:'', construction:'', galilei:'' }]
+//   fy は「その年の10月に始まる年度」（'2026' = 2026年10月〜2027年9月 ＝ スプレッドシート上の【2027年度】）
+//   各事業の実績ファイルが空欄の年度は「前年度と同じファイルを使い続ける」扱い
+const CFG_CATS = ['ec','sales','construction','galilei'];
+function cfgExtractId(v) {
+  const s = String(v || '').trim();
+  const m = s.match(/\/d\/([a-zA-Z0-9_-]{20,})/);
+  return m ? m[1] : s.replace(/[^a-zA-Z0-9_-]/g, '');
+}
+function fyLabel(fy) { const y = Number(fy); return `${y+1}年度`; }
+function fyRangeLabel(fy) { const y = Number(fy); return `${y}年10月〜${y+1}年9月`; }
+function defaultFySettings() {
+  return [
+    { fy:'2025', budget:'', ec:DEFAULT_CONFIG.sheetId, sales:DEFAULT_CONFIG.salesSheetId, construction:DEFAULT_CONFIG.constructionSheetId, galilei:DEFAULT_CONFIG.galileiSheetId },
+    { fy:'2026', budget:'', ec:'', sales:'', construction:'', galilei:'1nG177j3RDXx10Yxxo0CXBDpIlRA8DPnIP2DTPyFd1zY' },
+  ];
+}
+// 旧形式（ec_sheets など）から年度設定を作る
+function migrateFySettings(stored) {
+  if (stored && Array.isArray(stored.fy_settings) && stored.fy_settings.length) return stored.fy_settings;
+  const byFy = {};
+  CFG_CATS.forEach(cat => {
+    const list = (stored && stored[cat + '_sheets'] && stored[cat + '_sheets'].length) ? stored[cat + '_sheets'] : (DEFAULT_CONFIG[cat + '_sheets'] || []);
+    list.forEach(e => { if (!e.fy) return; (byFy[e.fy] = byFy[e.fy] || { fy:String(e.fy), budget:'' })[cat] = e.sheetId || ''; });
+  });
+  const rows = Object.values(byFy).sort((a,b) => Number(a.fy) - Number(b.fy));
+  // 同じファイルを続けて使っている年度は空欄（＝前年度と同じ）にそろえる
+  CFG_CATS.forEach(cat => { let last = ''; rows.forEach(r => { r[cat] = r[cat] || ''; if (r[cat] && r[cat] === last) r[cat] = ''; else if (r[cat]) last = r[cat]; }); });
+  return rows.length ? rows : defaultFySettings();
+}
+// 年度設定 → 読み込み用リスト（EC・営業・その他工事は同じファイルを二重に読まない）
+function deriveSheetLists(fs) {
+  const rows = [...fs].sort((a,b) => Number(a.fy) - Number(b.fy));
+  const out = {};
+  ['ec','sales','construction'].forEach(cat => {
+    const seen = new Set(); out[cat + '_sheets'] = [];
+    rows.forEach(r => {
+      const id = cfgExtractId(r[cat]); if (!id || seen.has(id)) return; seen.add(id);
+      out[cat + '_sheets'].push(cat === 'ec' ? { fy:r.fy, sheetId:id, sheet1:'売上実績' } : { fy:r.fy, sheetId:id, sheet:'売上管理表' });
     });
-    return merged;
-  }
-  catch(e) { return {...DEFAULT_CONFIG}; }
+  });
+  // ガリレイは年度ごとに月別シートを読むため、空欄の年度は前年度のファイルを引き継ぐ
+  let lastGal = ''; out.galilei_sheets = [];
+  rows.forEach(r => { const id = cfgExtractId(r.galilei) || lastGal; if (id) { lastGal = id; out.galilei_sheets.push({ fy:r.fy, sheetId:id }); } });
+  return out;
+}
+function getConfig() {
+  let stored = {};
+  try { stored = JSON.parse(localStorage.getItem('kpi_config') || '{}') || {}; } catch(e) { stored = {}; }
+  const fy_settings = migrateFySettings(stored);
+  const lists = deriveSheetLists(fy_settings);
+  const merged = { ...DEFAULT_CONFIG, ...stored, fy_settings, ...lists };
+  const first = (cat, key='sheetId') => (lists[cat + '_sheets'][0] || {})[key];
+  merged.sheetId = first('ec') || DEFAULT_CONFIG.sheetId;
+  merged.salesSheetId = first('sales') || DEFAULT_CONFIG.salesSheetId;
+  merged.constructionSheetId = first('construction') || DEFAULT_CONFIG.constructionSheetId;
+  merged.galileiSheetId = first('galilei') || DEFAULT_CONFIG.galileiSheetId;
+  return merged;
 }
 
 // ==================== 年度別シートリスト UI ====================
@@ -2104,64 +2339,193 @@ function collectFyRows(cat) {
 }
 // ==================== END 年度別シートリスト UI ====================
 
-function saveConfig() {
-  const cfg = {
-    apiKey: document.getElementById('cfg-apikey').value || DEFAULT_CONFIG.apiKey,
-    // 年度別シートリスト
-    ec_sheets: collectFyRows('ec'),
-    sales_sheets: collectFyRows('sales'),
-    construction_sheets: collectFyRows('construction'),
-    galilei_sheets: collectFyRows('galilei'),
-    // 後方互換: 各カテゴリで最初に設定済みのsheetIdを単体でも保持
-    sheetId:          (collectFyRows('ec').find(e=>e.sheetId)||{}).sheetId || DEFAULT_CONFIG.sheetId,
-    sheet1:           (collectFyRows('ec').find(e=>e.sheetId)||{}).sheet1  || DEFAULT_CONFIG.sheet1,
-    sheet2:           (collectFyRows('ec').find(e=>e.sheetId)||{}).sheet2  || DEFAULT_CONFIG.sheet2,
-    salesSheetId:     (collectFyRows('sales').find(e=>e.sheetId)||{}).sheetId || DEFAULT_CONFIG.salesSheetId,
-    salesSheet:       (collectFyRows('sales').find(e=>e.sheetId)||{}).sheet   || DEFAULT_CONFIG.salesSheet,
-    constructionSheetId: (collectFyRows('construction').find(e=>e.sheetId)||{}).sheetId || DEFAULT_CONFIG.constructionSheetId,
-    constructionSheet:   (collectFyRows('construction').find(e=>e.sheetId)||{}).sheet   || DEFAULT_CONFIG.constructionSheet,
-    galileiSheetId:   (collectFyRows('galilei').find(e=>e.sheetId)||{}).sheetId || DEFAULT_CONFIG.galileiSheetId,
-    // 目標値
-    // 目標値はFYリストから取得するためここでは既存値を維持
-    annualProfitTarget: (getConfig().annualProfitTarget || DEFAULT_CONFIG.annualProfitTarget),
-    annualSalesTarget: (getConfig().annualSalesTarget || DEFAULT_CONFIG.annualSalesTarget),
-    stockTarget: (getConfig().stockTarget || DEFAULT_CONFIG.stockTarget),
-    marginTarget: (getConfig().marginTarget || DEFAULT_CONFIG.marginTarget),
-    salesAnnualSalesTarget: (getConfig().salesAnnualSalesTarget || DEFAULT_CONFIG.salesAnnualSalesTarget),
-    salesAnnualProfitTarget: (getConfig().salesAnnualProfitTarget || DEFAULT_CONFIG.salesAnnualProfitTarget),
-    constructionAnnualSalesTarget: (getConfig().constructionAnnualSalesTarget || DEFAULT_CONFIG.constructionAnnualSalesTarget),
-    constructionAnnualProfitTarget: (getConfig().constructionAnnualProfitTarget || DEFAULT_CONFIG.constructionAnnualProfitTarget),
-    galileiAnnualSalesTarget: (getConfig().galileiAnnualSalesTarget || DEFAULT_CONFIG.galileiAnnualSalesTarget),
-    galileiAnnualProfitTarget: (getConfig().galileiAnnualProfitTarget || DEFAULT_CONFIG.galileiAnnualProfitTarget),
-    hrmosMonthlyLimitMin: hmToMin(document.getElementById('cfg-hrmos-monthly-limit').value) || DEFAULT_CONFIG.hrmosMonthlyLimitMin,
-    hrmosExcludeEmployments: document.getElementById('cfg-hrmos-exclude-employments').value,
-  };
-  localStorage.setItem('kpi_config', JSON.stringify(cfg));
-  toggleConfig();
-  loadData();
-  loadSalesData();
-  loadConstructionData();
-  loadGalileiData();
-  if (typeof hrmosLoaded !== 'undefined' && hrmosLoaded) renderHrmosDashboard();
+// （設定画面の処理は「設定画面」ブロックにあります）
+
+// ==================== 設定画面 ====================
+const CFG_FILE_ROWS = [
+  { key:'budget',       label:'予算管理表',     sub:'月別の売上・粗利予算' },
+  { key:'ec',           label:'EC',            sub:'販売・買取管理表' },
+  { key:'sales',        label:'営業',          sub:'月別売上管理台帳' },
+  { key:'construction', label:'その他工事',     sub:'月別売上管理台帳' },
+  { key:'galilei',      label:'ガリレイ工事',   sub:'現場管理表' },
+];
+let cfgDraft = [];   // 編集中の年度設定
+function cfgCurrentFy() { const n = new Date(); return String(n.getMonth() >= 9 ? n.getFullYear() : n.getFullYear() - 1); }
+
+function toggleConfig() { const p = document.getElementById('config-panel'); if (p.hidden) openConfig(); else closeConfig(); }
+function openConfig() {
+  const cfg = getConfig();
+  cfgDraft = JSON.parse(JSON.stringify(cfg.fy_settings)).sort((a,b) => Number(b.fy) - Number(a.fy));
+  document.getElementById('cfg-apikey').value = cfg.apiKey || '';
+  document.getElementById('cfg-hrmos-monthly-limit').value = minToHm(cfg.hrmosMonthlyLimitMin);
+  document.getElementById('cfg-hrmos-exclude-employments').value = cfg.hrmosExcludeEmployments != null ? cfg.hrmosExcludeEmployments : DEFAULT_CONFIG.hrmosExcludeEmployments;
+  let pw = ''; try { pw = localStorage.getItem('lm_admin_pw') || ''; } catch(e) {}
+  document.getElementById('cfg-admin-pw').value = pw;
+  document.getElementById('cfg-admin-remember').checked = !!pw;
+  document.getElementById('cfg-save-msg').textContent = '';
+  cfgRenderFy();
+  cfgTab('fy');
+  document.getElementById('config-panel').hidden = false;
+  document.body.style.overflow = 'hidden';
+  // 開いたら自動で接続確認（今年度と、その前後）
+  cfgDraft.forEach((r, i) => { if (Math.abs(Number(r.fy) - Number(cfgCurrentFy())) <= 1) cfgTestFy(i, true); });
 }
-function toggleConfig() {
-  const p = document.getElementById('config-panel');
-  p.classList.toggle('open');
-  if (p.classList.contains('open')) {
-    const cfg = getConfig();
-    document.getElementById('cfg-apikey').value = cfg.apiKey;
-    // 年度リストUIを描画
-    renderFyRows('ec',           cfg.ec_sheets           || DEFAULT_CONFIG.ec_sheets);
-    renderFyRows('sales',        cfg.sales_sheets        || DEFAULT_CONFIG.sales_sheets);
-    renderFyRows('construction', cfg.construction_sheets || DEFAULT_CONFIG.construction_sheets);
-    renderFyRows('galilei',      cfg.galilei_sheets      || DEFAULT_CONFIG.galilei_sheets);
-    // 目標値
-    // 目標値はFYリスト内のフィールドで管理（個別inputは削除済み）
-    document.getElementById('cfg-hrmos-monthly-limit').value = minToHm(cfg.hrmosMonthlyLimitMin);
-    document.getElementById('cfg-hrmos-exclude-employments').value = cfg.hrmosExcludeEmployments != null ? cfg.hrmosExcludeEmployments : DEFAULT_CONFIG.hrmosExcludeEmployments;
-  }
+function closeConfig() { document.getElementById('config-panel').hidden = true; document.body.style.overflow = ''; }
+function cfgTab(t) {
+  document.querySelectorAll('.cfg-tab').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+  document.querySelectorAll('.cfg-pane').forEach(p => p.hidden = p.dataset.p !== t);
+  if (t === 'budget') cfgFillBudgetFy();
 }
 
+function cfgRenderFy() {
+  const cur = cfgCurrentFy();
+  const sorted = cfgDraft.map((r, i) => ({ r, i }));
+  const prevOf = (fy, key) => { // 空欄のときに引き継ぐファイル（前の年度で最後に入力されたもの）
+    const older = cfgDraft.filter(x => Number(x.fy) < Number(fy) && cfgExtractId(x[key])).sort((a,b) => Number(b.fy) - Number(a.fy));
+    return older.length ? fyLabel(older[0].fy) : '';
+  };
+  document.getElementById('cfg-fy-list').innerHTML = sorted.map(({ r, i }) => `
+    <div class="cfg-fy ${r.fy === cur ? 'current' : ''}" data-i="${i}">
+      <div class="cfg-fy-head">
+        <span class="cfg-fy-name">${fyLabel(r.fy)}</span>
+        <span class="cfg-fy-range">${fyRangeLabel(r.fy)}</span>
+        ${r.fy === cur ? '<span class="cfg-badge">今年度</span>' : ''}
+        <span class="cfg-fy-actions">
+          <button type="button" class="cfg-mini" onclick="cfgTestFy(${i})">接続を確認</button>
+          <button type="button" class="cfg-mini danger" onclick="cfgRemoveFy(${i})">削除</button>
+        </span>
+      </div>
+      ${CFG_FILE_ROWS.map(f => {
+        const inherit = f.key !== 'budget' ? prevOf(r.fy, f.key) : '';
+        const ph = f.key === 'budget' ? 'この年度の予算管理表のURLを貼り付け' : (inherit ? `空欄＝${inherit}と同じファイルを使う` : 'スプレッドシートのURLを貼り付け');
+        return `<div class="cfg-row ${f.key === 'budget' ? 'key' : ''}">
+          <div class="cfg-row-label">${f.label}<small>${f.sub}</small></div>
+          <div>
+            <input type="text" value="${String(r[f.key] || '').replace(/"/g,'&quot;')}" placeholder="${ph}" data-i="${i}" data-k="${f.key}"
+              oninput="cfgDraft[${i}]['${f.key}']=this.value; cfgSetSt(${i},'${f.key}','','')" onchange="cfgTestOne(${i},'${f.key}')">
+            <div class="cfg-st" id="cfg-st-${i}-${f.key}"></div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`).join('');
+}
+function cfgSetSt(i, k, cls, html) { const el = document.getElementById(`cfg-st-${i}-${k}`); if (el) { el.className = 'cfg-st ' + cls; el.innerHTML = html; } }
+function cfgAddFy() {
+  const max = cfgDraft.reduce((a, r) => Math.max(a, Number(r.fy) || 0), Number(cfgCurrentFy()) - 1);
+  cfgDraft.unshift({ fy:String(max + 1), budget:'', ec:'', sales:'', construction:'', galilei:'' });
+  cfgRenderFy();
+  const inp = document.querySelector('#cfg-fy-list input[data-k="budget"]'); if (inp) inp.focus();
+}
+function cfgRemoveFy(i) {
+  if (!confirm(`${fyLabel(cfgDraft[i].fy)}の設定を削除しますか？（保存するまで反映されません）`)) return;
+  cfgDraft.splice(i, 1); cfgRenderFy();
+}
+
+async function cfgTestOne(i, k) {
+  const r = cfgDraft[i]; const id = cfgExtractId(r[k]);
+  if (!id) { cfgSetSt(i, k, '', ''); return; }
+  const apiKey = document.getElementById('cfg-apikey').value || getConfig().apiKey;
+  cfgSetSt(i, k, 'info', '確認中...');
+  try {
+    if (k === 'budget') {
+      const res = await readBudgetFile(apiKey, id, r.fy);
+      const parts = ['sales','construction','galilei','ec'].map(cat => {
+        const n = res.data[cat] ? Object.keys(res.data[cat]).length : 0;
+        return res.tabs[cat] ? `${BUDGET_CAT_LABEL[cat]} ${n}か月` : `<span style="color:var(--red)">${BUDGET_CAT_LABEL[cat]} タブなし</span>`;
+      });
+      cfgSetSt(i, k, 'ok', `✓ ${res.title}<br><span style="color:var(--text-secondary)">${parts.join('・')}</span>`);
+    } else {
+      const m = await fetchWithRetry(`https://sheets.googleapis.com/v4/spreadsheets/${id}?key=${apiKey}&fields=properties.title`);
+      if (!m.ok) throw new Error(m.status === 404 ? 'ファイルが見つかりません' : m.status === 403 ? '閲覧権限がありません（共有設定を確認）' : `エラー（${m.status}）`);
+      cfgSetSt(i, k, 'ok', `✓ ${(await m.json()).properties.title}`);
+    }
+  } catch(e) { cfgSetSt(i, k, 'ng', '✗ ' + e.message); }
+}
+function cfgTestFy(i, quiet) {
+  CFG_FILE_ROWS.forEach(f => { if (cfgExtractId(cfgDraft[i][f.key])) cfgTestOne(i, f.key); else if (!quiet && f.key === 'budget') cfgSetSt(i, 'budget', 'ng', '予算管理表が未設定です（未設定の間は年間目標÷12で計算します）'); });
+}
+
+// ---- 予算の確認 ----
+function cfgFillBudgetFy() {
+  const sel = document.getElementById('cfg-budget-fy');
+  const fys = [...new Set([...cfgDraft.map(r => r.fy), cfgCurrentFy()])].sort((a,b) => Number(b) - Number(a));
+  const keep = sel.value || cfgCurrentFy();
+  sel.innerHTML = fys.map(fy => `<option value="${fy}">${fyLabel(fy)}（${fyRangeLabel(fy)}）</option>`).join('');
+  sel.value = fys.includes(keep) ? keep : cfgCurrentFy();
+  cfgRenderBudget();
+}
+function cfgRenderBudget() {
+  const fy = document.getElementById('cfg-budget-fy').value;
+  const months = ymList(`${fy}-10`, `${Number(fy)+1}-09`);
+  const cols = [['sales','sales','営業 売上'],['sales','profit','営業 粗利'],['construction','sales','工事 売上'],['construction','profit','工事 粗利'],['galilei','sales','ガリレイ 売上'],['galilei','profit','ガリレイ 粗利'],['ec','profit','EC 粗利']];
+  const st = BUDGET_STATUS[fy];
+  document.getElementById('cfg-budget-msg').innerHTML = st ? (st.ok ? `<span style="color:var(--green)">✓ ${st.title}</span>` : `<span style="color:var(--red)">✗ ${st.error}</span>`) : '予算管理表が未設定です';
+  const cell = (cat, kind, ym) => {
+    const v = getMonthTarget(cat, kind, ym), src = isBudgetFromSheet(cat, kind, ym);
+    return `<td>${'¥' + fmtYen(Math.round(v))} <span class="${src ? 'cfg-src-sheet' : 'cfg-src-fb'}">${src ? '●' : '○'}</span></td>`;
+  };
+  document.getElementById('cfg-budget-table').innerHTML = `<table class="cfg-btbl">
+    <thead><tr><th>月</th>${cols.map(c => `<th>${c[2]}</th>`).join('')}</tr></thead>
+    <tbody>${months.map(ym => `<tr><td>${ym.slice(0,4)}年${Number(ym.slice(5))}月</td>${cols.map(([c,k]) => cell(c,k,ym)).join('')}</tr>`).join('')}</tbody>
+    <tfoot><tr><td>年間合計</td>${cols.map(([c,k]) => `<td>¥${fmtYen(Math.round(months.reduce((a,ym) => a + getMonthTarget(c,k,ym), 0)))}</td>`).join('')}</tr></tfoot>
+  </table>`;
+}
+async function cfgReloadBudget(btn) {
+  btn.disabled = true; document.getElementById('cfg-budget-msg').textContent = '読み込み中...';
+  try { await loadBudgetSheets(); } finally { btn.disabled = false; cfgRenderBudget(); }
+}
+
+// ---- 保存（パスワードがあれば全端末で共有） ----
+async function saveConfig() {
+  const msg = document.getElementById('cfg-save-msg');
+  const fy_settings = cfgDraft.filter(r => r.fy).map(r => {
+    const o = { fy:String(r.fy) }; CFG_FILE_ROWS.forEach(f => { o[f.key] = cfgExtractId(r[f.key]); }); return o;
+  }).sort((a,b) => Number(a.fy) - Number(b.fy));
+  const cfg = {
+    apiKey: document.getElementById('cfg-apikey').value.trim() || DEFAULT_CONFIG.apiKey,
+    fy_settings,
+    hrmosMonthlyLimitMin: hmToMin(document.getElementById('cfg-hrmos-monthly-limit').value) || DEFAULT_CONFIG.hrmosMonthlyLimitMin,
+    hrmosExcludeEmployments: document.getElementById('cfg-hrmos-exclude-employments').value,
+    updatedAt: new Date().toISOString(),
+  };
+  const pw = document.getElementById('cfg-admin-pw').value;
+  try {
+    if (document.getElementById('cfg-admin-remember').checked && pw) localStorage.setItem('lm_admin_pw', pw); else localStorage.removeItem('lm_admin_pw');
+  } catch(e) {}
+  let shared = false, err = '';
+  if (pw) {
+    msg.style.color = 'var(--text-muted)'; msg.textContent = '保存中...';
+    try {
+      const res = await fetch('/.netlify/functions/dashboard-config', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ password: pw, config: cfg }) });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(d.error || `エラー（${res.status}）`);
+      cfg.updatedAt = d.updatedAt || cfg.updatedAt; shared = true;
+    } catch(e) { err = e.message; }
+  }
+  localStorage.setItem('kpi_config', JSON.stringify(cfg));
+  if (err) { msg.style.color = 'var(--red)'; msg.textContent = `全端末への保存に失敗：${err}（この端末には保存しました）`; }
+  else { msg.style.color = 'var(--green)'; msg.textContent = shared ? '✓ 保存しました（全端末に反映されます）' : '✓ この端末に保存しました'; }
+  setTimeout(() => { if (!err) closeConfig(); }, err ? 0 : 700);
+  refreshAllData();
+  if (typeof hrmosLoaded !== 'undefined' && hrmosLoaded) renderHrmosDashboard();
+}
+
+// 起動時：全端末共通の設定があれば取り込む（この端末の設定より新しい場合のみ）
+async function syncSharedConfig() {
+  try {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 4000);
+    const res = await fetch('/.netlify/functions/dashboard-config', { signal: ctl.signal }); clearTimeout(t);
+    if (!res.ok) return;
+    const d = await res.json();
+    if (!d || !d.config) return;
+    let local = {}; try { local = JSON.parse(localStorage.getItem('kpi_config') || '{}') || {}; } catch(e) {}
+    if (!local.updatedAt || String(d.updatedAt) > String(local.updatedAt)) {
+      localStorage.setItem('kpi_config', JSON.stringify({ ...d.config, updatedAt: d.updatedAt }));
+    }
+  } catch(e) { /* ローカル環境などでは無視 */ }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('config-panel').hidden) closeConfig(); });
+// ==================== END 設定画面 ====================
 
 // ---- DATE PRESETS ----
 function ym(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; }
@@ -2232,6 +2596,7 @@ function calcFilterMonths() {
 }
 
 // ---- FETCH ----
+// ※読み込み範囲は「B6:O」のように最終行を指定しない形にしている（行数が増えても全行読む。以前は2000行までで、それ以降の新しい行が読まれていなかった）
 async function fetchSheet(apiKey, sheetId, sheetName, range) {
   const enc = encodeURIComponent(sheetName + '!' + range);
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${enc}?key=${apiKey}`;
@@ -2294,14 +2659,15 @@ async function loadData() {
     let _ecAllRows = [];
     for (const entry of _ecList) {
       try {
-        const _r = await fetchSheet(cfg.apiKey, entry.sheetId, entry.sheet1 || cfg.sheet1, 'B6:O2000');
+        const _r = await fetchSheet(cfg.apiKey, entry.sheetId, entry.sheet1 || cfg.sheet1, 'B6:O');
         _r.forEach(r => { r._fy = entry.fy; });
         _ecAllRows = _ecAllRows.concat(_r);
       } catch(e2) { console.warn('EC FY取得失敗:', entry.fy, e2.message); }
     }
     const rows = _ecAllRows;
 
-    allSales = rows.filter(r => r[0] && r[1]).map(r => {
+    // 予算管理表（SUMIFS）と同じく、B列（年月）があれば集計対象にする（C列が空の行も含める）
+    allSales = rows.filter(r => String(r[0]||'').trim() && (r[1] || r[7] || r[11])).map(r => {
       const pt = parseNum(r[7]);
       const pro = parseNum(r[11]);
       return {
@@ -2394,10 +2760,10 @@ function renderDashboard() {
   const annualSalesTarget  = _ecT.salesTarget  || cfg.annualSalesTarget;
   const stockTarget        = _ecT.stockTarget  || cfg.stockTarget;
   const marginTarget       = _ecT.marginTarget || cfg.marginTarget;
-  const monthlyProfitTarget = annualProfitTarget / 12;
+  const monthlyProfitTarget = getMonthTarget('ec', 'profit', curYMdash());
   // 期間に応じた目標値スケーリング
   const filterMonths = calcFilterMonths();
-  const scaledProfitTarget = Math.round(annualProfitTarget / 12 * filterMonths);
+  const scaledProfitTarget = Math.round(getPeriodTarget('ec', 'profit', filterFrom, filterTo, filterMonths));
   const scaledSalesTarget  = Math.round(annualSalesTarget  / 12 * filterMonths);
 
   const annualPA = scaledProfitTarget>0 ? totalProfit/scaledProfitTarget*100 : 0;
@@ -2667,7 +3033,7 @@ async function loadStockData() {
     // Q=製品仕様[15] R=備考[16] S=検索[17] T=状態[18] U=メルカリ価格[19]
     // V=販売(税込)[20] W=仕入(税込)[21] X=粗利額[22] Y=粗利率[23]
     // Z=対応[24] AA=売価変更日[25]
-    const rows = await fetchSheet(cfg.apiKey, STOCK_SHEET_ID, STOCK_SHEET_NAME, 'B5:Z2000');
+    const rows = await fetchSheet(cfg.apiKey, STOCK_SHEET_ID, STOCK_SHEET_NAME, 'B5:Z');
     console.log('在庫データ行数:', rows.length);
     // ヘッダー行(5行目)をスキップ → rowsの先頭1行を除く
     const dataRows = rows.slice(1).filter(r => r[0]);
@@ -2858,7 +3224,7 @@ async function loadPurchaseData() {
     // A=買取年月[0] B=買取日[1] C=買取先[2] D=内容[3] E=点数[4]
     // F=買取金額(税抜)[5] G=販売金額(税抜)[6] H=販売金額(税込)[7]
     // I=粗利額(税抜)[8] J=粗利率[9] K=備考(手入力)[10]
-    const rows = await fetchSheet(cfg.apiKey, PURCHASE_SHEET_ID, PURCHASE_SHEET_NAME, 'A6:K2000');
+    const rows = await fetchSheet(cfg.apiKey, PURCHASE_SHEET_ID, PURCHASE_SHEET_NAME, 'A6:K');
     console.log('買取データ行数:', rows.length);
     const dataRows = rows.filter(r => r[0]);
     console.log('フィルタ後行数:', dataRows.length);
@@ -3147,7 +3513,7 @@ function yoyAggr(cat,from,to){
   const inM=ym=>months.includes(ym);
   if(cat==='sales'){
     const rows=(allSalesData||[]).filter(s=>inM(String(s.yearMonth).replace('/','-').substring(0,7)));
-    const s=rows.reduce((a,r)=>a+r.sales,0),p=rows.reduce((a,r)=>a+r.profit,0),n=rows.length;
+    const s=rows.reduce((a,r)=>a+r.sales,0),p=rows.reduce((a,r)=>a+r.profit,0),n=rows.filter(r=>r.countable!==false).length;
     const repMap={};
     rows.forEach(r=>{const rep=r.rep||'不明';repMap[rep]=(repMap[rep]||0)+r.profit;});
     const expMap={},outMap={};
@@ -4073,7 +4439,7 @@ async function loadSalesData() {
     let _salesAllRows = [];
     for (const entry of _salesList) {
       try {
-        const _r = await fetchSheet(cfg.apiKey, entry.sheetId, entry.sheet || cfg.salesSheet, 'A6:N2000');
+        const _r = await fetchSheet(cfg.apiKey, entry.sheetId, entry.sheet || cfg.salesSheet, 'A6:N');
         _r.forEach(r => { r._fy = entry.fy; });
         _salesAllRows = _salesAllRows.concat(_r);
       } catch(e2) { console.warn('営業FY取得失敗:', entry.fy, e2.message); }
@@ -4083,20 +4449,41 @@ async function loadSalesData() {
     const dataRows = rows.filter(r => r[0]);
     console.log('フィルタ後行数:', dataRows.length);
 
-    allSalesData = dataRows.map(r => ({
-      yearMonth: String(r[0]||'').trim(),
-      date:      String(r[1]||'').trim(),
-      client:    String(r[2]||'').trim(),
-      content:   String(r[3]||'').trim(),
-      sales:     parseNum(r[4]),
-      cost:      parseNum(r[5]),
-      outsource: parseNum(r[6]),
-      profit:    parseNum(r[7]),
-      profitRate:parseFloat(String(r[8]||'0').replace(/[%,]/g,''))||0,
-      terms:     String(r[9]||'').trim(),
-      paymentDate:String(r[10]||'').trim(),
-      note:      String(r[11]||'').trim(),
-    }));
+    // N列（ストック売上）に終了日がある行は、予算管理表と同じく
+    // 開始月（A列）〜終了月（N列）の月数で売上・粗利などを均等に按分して各月に計上する
+    const toYMobj = v => { const m = String(v||'').normalize('NFKC').match(/(\d{4})\D+(\d{1,2})/); return m ? { y:+m[1], m:+m[2] } : null; };
+    allSalesData = [];
+    dataRows.forEach(r => {
+      const base = {
+        yearMonth: String(r[0]||'').trim(),
+        date:      String(r[1]||'').trim(),
+        client:    String(r[2]||'').trim(),
+        content:   String(r[3]||'').trim(),
+        sales:     parseNum(r[4]),
+        cost:      parseNum(r[5]),
+        outsource: parseNum(r[6]),
+        profit:    parseNum(r[7]),
+        profitRate:parseFloat(String(r[8]||'0').replace(/[%,]/g,''))||0,
+        terms:     String(r[9]||'').trim(),
+        paymentDate:String(r[10]||'').trim(),
+        note:      String(r[11]||'').trim(),
+        countable: true,   // 案件数に数えるか（按分した2か月目以降は数えない）
+      };
+      const start = toYMobj(r[0]), end = toYMobj(r[13]);
+      const n = (start && end) ? (end.y - start.y) * 12 + (end.m - start.m) + 1 : 0;
+      if (n > 1) {
+        for (let i = 0; i < n; i++) {
+          const d = new Date(start.y, start.m - 1 + i, 1);
+          allSalesData.push({ ...base,
+            yearMonth: `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}`,
+            sales: base.sales / n, cost: base.cost / n, outsource: base.outsource / n, profit: base.profit / n,
+            content: `${base.content}（ストック按分 ${i+1}/${n}）`,
+            stockShare: true, countable: i === 0 });
+        }
+      } else {
+        allSalesData.push(base);
+      }
+    });
 
     // 初回のみデフォルト今月にセット。再読み込み時は選択中の期間を維持
     const isFirstSalesLoad = !salesLoaded;
@@ -4140,7 +4527,7 @@ function renderSalesDashboard() {
     if (!monthMap[ym2]) monthMap[ym2] = {sales:0, profit:0, count:0};
     monthMap[ym2].sales  += s.sales;
     monthMap[ym2].profit += s.profit;
-    monthMap[ym2].count  += 1;
+    monthMap[ym2].count  += (s.countable===false ? 0 : 1);
 
     const cl = s.client || 'その他';
     clientMap[cl] = (clientMap[cl]||0) + s.profit;
@@ -4149,7 +4536,7 @@ function renderSalesDashboard() {
   const months = Object.keys(monthMap).sort();
   const totalSales  = sales.reduce((a,s)=>a+s.sales,0);
   const totalProfit = sales.reduce((a,s)=>a+s.profit,0);
-  const totalCount  = sales.length;
+  const totalCount  = sales.filter(s=>s.countable!==false).length;
   const totalMargin = totalSales>0 ? totalProfit/totalSales*100 : 0;
 
   const now = new Date();
@@ -4159,10 +4546,11 @@ function renderSalesDashboard() {
 
   const filterMonths = calcSalesFilterMonths();
   const _sT = getAnnualTargets('sales', salesFilterFrom, salesFilterTo);
-  const scaledSalesTarget  = Math.round(_sT.salesTarget  / 12 * filterMonths);
-  const scaledProfitTarget = Math.round(_sT.profitTarget / 12 * filterMonths);
-  const monthlySalesTarget  = _sT.salesTarget  / 12;
-  const monthlyProfitTarget = _sT.profitTarget / 12;
+  // 目標は予算管理表の月別予算の合計（未設定の月は年間目標÷12）
+  const scaledSalesTarget  = Math.round(getPeriodTarget('sales', 'sales',  salesFilterFrom, salesFilterTo, filterMonths));
+  const scaledProfitTarget = Math.round(getPeriodTarget('sales', 'profit', salesFilterFrom, salesFilterTo, filterMonths));
+  const monthlySalesTarget  = getMonthTarget('sales', 'sales',  curYMdash());
+  const monthlyProfitTarget = getMonthTarget('sales', 'profit', curYMdash());
 
   const salesAchieve  = scaledSalesTarget>0  ? totalSales/scaledSalesTarget*100   : 0;
   const profitAchieve = scaledProfitTarget>0 ? totalProfit/scaledProfitTarget*100 : 0;
@@ -4316,7 +4704,7 @@ async function loadConstructionData() {
     let _constAllRows = [];
     for (const entry of _constList) {
       try {
-        const _r = await fetchSheet(cfg.apiKey, entry.sheetId, entry.sheet || cfg.constructionSheet, 'A6:I2000');
+        const _r = await fetchSheet(cfg.apiKey, entry.sheetId, entry.sheet || cfg.constructionSheet, 'A6:I');
         _r.forEach(r => { r._fy = entry.fy; });
         _constAllRows = _constAllRows.concat(_r);
       } catch(e2) { console.warn('工事FY取得失敗:', entry.fy, e2.message); }
@@ -4706,10 +5094,11 @@ function renderConstructionDashboard() {
   const cfg = getConfig();
   const filterMonths = calcConstructionFilterMonths();
   const _cT = getAnnualTargets('construction', constructionFilterFrom, constructionFilterTo);
-  const scaledSalesTarget  = Math.round(_cT.salesTarget  / 12 * filterMonths);
-  const scaledProfitTarget = Math.round(_cT.profitTarget / 12 * filterMonths);
-  const monthlySalesTarget  = _cT.salesTarget  / 12;
-  const monthlyProfitTarget = _cT.profitTarget / 12;
+  // 目標は予算管理表の月別予算の合計（未設定の月は年間目標÷12）
+  const scaledSalesTarget  = Math.round(getPeriodTarget('construction', 'sales',  constructionFilterFrom, constructionFilterTo, filterMonths));
+  const scaledProfitTarget = Math.round(getPeriodTarget('construction', 'profit', constructionFilterFrom, constructionFilterTo, filterMonths));
+  const monthlySalesTarget  = getMonthTarget('construction', 'sales',  curYMdash());
+  const monthlyProfitTarget = getMonthTarget('construction', 'profit', curYMdash());
 
   const salesAchieve  = scaledSalesTarget>0  ? totalSales/scaledSalesTarget*100   : 0;
   const profitAchieve = scaledProfitTarget>0 ? totalProfit/scaledProfitTarget*100 : 0;
@@ -4926,7 +5315,8 @@ async function _loadGalileiDataImpl(onlyLastFy=false) {
     const _fyList = (cfg.galilei_sheets || []).filter(e => e.sheetId);
     if (_fyList.length >= 2) {
       // FYリストに複数登録されている場合: 末尾から2番目以前のエントリを前年度として使用
-      const _prevEntry = _fyList[_fyList.length - 2];
+      const _nowD = new Date(), _curFy = _nowD.getMonth() >= 9 ? _nowD.getFullYear() : _nowD.getFullYear() - 1;
+      const _prevEntry = _fyList.find(e => Number(e.fy) === _curFy - 1) || _fyList[_fyList.length - 2];
       const _prevFy = Number(_prevEntry.fy);
       const _prevNames = [];
       for (let m = 10; m <= 12; m++) _prevNames.push((String(_prevFy) + '年' + m + '月'));
@@ -5165,10 +5555,11 @@ function renderGalileiDashboard() {
   const cfg = getConfig();
   const filterMonths = calcGalileiFilterMonths();
   const _gT = getAnnualTargets('galilei', galileiFilterFrom, galileiFilterTo);
-  const scaledSalesTarget  = Math.round(_gT.salesTarget  / 12 * filterMonths);
-  const scaledProfitTarget = Math.round(_gT.profitTarget / 12 * filterMonths);
-  const monthlySalesTarget  = _gT.salesTarget  / 12;
-  const monthlyProfitTarget = _gT.profitTarget / 12;
+  // 目標は予算管理表の月別予算の合計（未設定の月は年間目標÷12）
+  const scaledSalesTarget  = Math.round(getPeriodTarget('galilei', 'sales',  galileiFilterFrom, galileiFilterTo, filterMonths));
+  const scaledProfitTarget = Math.round(getPeriodTarget('galilei', 'profit', galileiFilterFrom, galileiFilterTo, filterMonths));
+  const monthlySalesTarget  = getMonthTarget('galilei', 'sales',  curYMdash());
+  const monthlyProfitTarget = getMonthTarget('galilei', 'profit', curYMdash());
 
   const salesAchieve  = scaledSalesTarget>0  ? totalActual/scaledSalesTarget*100   : 0;
   const profitAchieve = scaledProfitTarget>0 ? totalProfit/scaledProfitTarget*100  : 0;
@@ -5390,15 +5781,15 @@ function renderBudgetDashboard() {
   const ecSales  = allSales.filter(s => inRange(s.yearMonth||''));
   const ecProfit = ecSales.reduce((a,s)=>a+s.profit,0);
   const ecRev    = ecSales.reduce((a,s)=>a+s.price,0);
-  const ecTargetP = Math.round((_bE.profitTarget||cfg.annualProfitTarget)/12*filterMonths);
+  const ecTargetP = Math.round(getPeriodTarget('ec', 'profit', budgetFilterFrom, budgetFilterTo, filterMonths));
   const ecAchP    = ecTargetP>0 ? ecProfit/ecTargetP*100 : 0;
 
   // ── 営業 ──
   const salesRows  = allSalesData ? allSalesData.filter(s=>inRange(s.yearMonth)) : [];
   const salesRev   = salesRows.reduce((a,s)=>a+s.sales,0);
   const salesProfit= salesRows.reduce((a,s)=>a+s.profit,0);
-  const sTargetS   = Math.round((_bS.salesTarget ||cfg.salesAnnualSalesTarget) /12*filterMonths);
-  const sTargetP   = Math.round((_bS.profitTarget||cfg.salesAnnualProfitTarget)/12*filterMonths);
+  const sTargetS   = Math.round(getPeriodTarget('sales', 'sales',  budgetFilterFrom, budgetFilterTo, filterMonths));
+  const sTargetP   = Math.round(getPeriodTarget('sales', 'profit', budgetFilterFrom, budgetFilterTo, filterMonths));
   const sAchS      = sTargetS>0 ? salesRev/sTargetS*100   : 0;
   const sAchP      = sTargetP>0 ? salesProfit/sTargetP*100 : 0;
 
@@ -5406,8 +5797,8 @@ function renderBudgetDashboard() {
   const constRows  = allConstructionData.filter(s=>inRange(s.yearMonth));
   const constRev   = constRows.reduce((a,s)=>a+s.sales,0);
   const constProfit= constRows.reduce((a,s)=>a+s.profit,0);
-  const cTargetS   = Math.round((_bC.salesTarget ||cfg.constructionAnnualSalesTarget) /12*filterMonths);
-  const cTargetP   = Math.round((_bC.profitTarget||cfg.constructionAnnualProfitTarget)/12*filterMonths);
+  const cTargetS   = Math.round(getPeriodTarget('construction', 'sales',  budgetFilterFrom, budgetFilterTo, filterMonths));
+  const cTargetP   = Math.round(getPeriodTarget('construction', 'profit', budgetFilterFrom, budgetFilterTo, filterMonths));
   const cAchSfix   = cTargetS>0 ? constRev/cTargetS*100 : 0;
   const cAchP      = cTargetP>0 ? constProfit/cTargetP*100 : 0;
 
@@ -5418,8 +5809,8 @@ function renderBudgetDashboard() {
   const galOutsource = allGalileiOutsource.filter(o=>inRange(o.yearMonthNorm)).reduce((a,o)=>a+o.amount,0);
   const galExpense   = allGalileiExpense.filter(e=>inRange(e.yearMonthNorm)).reduce((a,e)=>a+e.parking+e.etc+e.parts+e.disposal,0);
   const galProfit  = galRev - galOutsource - galExpense;
-  const gTargetS   = Math.round((_bG.salesTarget ||cfg.galileiAnnualSalesTarget) /12*filterMonths);
-  const gTargetP   = Math.round((_bG.profitTarget||cfg.galileiAnnualProfitTarget)/12*filterMonths);
+  const gTargetS   = Math.round(getPeriodTarget('galilei', 'sales',  budgetFilterFrom, budgetFilterTo, filterMonths));
+  const gTargetP   = Math.round(getPeriodTarget('galilei', 'profit', budgetFilterFrom, budgetFilterTo, filterMonths));
   const gAchS      = gTargetS>0 ? galRev/gTargetS*100 : 0;
   const gAchP      = gTargetP>0 ? galProfit/gTargetP*100 : 0;
 
@@ -5817,20 +6208,20 @@ function aiBuildMonthly(from, to, targets) {
   // カテゴリ×月のデータ
   const grid = {};
   AI_CATS.forEach(c => {
-    const mt = (targets[c.key]||0)/12;
     grid[c.key] = months.map(ym => {
+      const mt = getMonthTarget(c.key, 'profit', ym);
       const future = ym > to;
       const cur  = future ? null : aiCatMonth(c.key, ym);
       const prev = aiCatMonth(c.key, shift(ym));
       return { ym, future, partial: ym===to, cur, prev, target: mt };
     });
   });
-  const totalTarget = AI_CATS.reduce((a,c)=>a+(targets[c.key]||0),0)/12;
   grid.total = months.map((ym,i) => {
     const future = ym > to;
     const sum = k => AI_CATS.reduce((a,c)=>a+(grid[c.key][i][k]?grid[c.key][i][k].profit:0),0);
-    return { ym, future, partial: ym===to, cur: future?null:{profit:sum('cur')}, prev:{profit:sum('prev')}, target: totalTarget };
+    return { ym, future, partial: ym===to, cur: future?null:{profit:sum('cur')}, prev:{profit:sum('prev')}, target: AI_CATS.reduce((a,c)=>a+grid[c.key][i].target,0) };
   });
+  const totalTarget = grid.total.reduce((a,d)=>a+d.target,0) / 12;
 
   // ── ヒートマップ表 ──
   const cell = d => {
@@ -5850,11 +6241,12 @@ function aiBuildMonthly(from, to, targets) {
       ${yoy}
     </td>`;
   };
-  const cumCell = (rows, target) => {
+  const cumCell = (rows) => {
     const done = rows.filter(d=>!d.future);
     const p = done.reduce((a,d)=>a+d.cur.profit,0);
     const pp = done.reduce((a,d)=>a+(d.prev?d.prev.profit:0),0);
-    const ach = target>0 ? p/(target*done.length)*100 : null;
+    const t = done.reduce((a,d)=>a+d.target,0);
+    const ach = t>0 ? p/t*100 : null;
     const col = aiAchColor(ach);
     const r = pp ? (p-pp)/Math.abs(pp)*100 : null;
     return `<td style="padding:6px 6px;text-align:center;background:${col.bg};border-left:2px solid var(--border)">
@@ -5865,10 +6257,10 @@ function aiBuildMonthly(from, to, targets) {
   };
   const rowsHtml = AI_CATS.map(c => `<tr>
       <td style="padding:6px 8px;font-weight:600;white-space:nowrap;border-left:3px solid ${c.color}">${c.name}</td>
-      ${grid[c.key].map(cell).join('')}${cumCell(grid[c.key], (targets[c.key]||0)/12)}
+      ${grid[c.key].map(cell).join('')}${cumCell(grid[c.key])}
     </tr>`).join('') + `<tr style="border-top:2px solid var(--border)">
       <td style="padding:6px 8px;font-weight:700;white-space:nowrap">合計</td>
-      ${grid.total.map(cell).join('')}${cumCell(grid.total, totalTarget)}
+      ${grid.total.map(cell).join('')}${cumCell(grid.total)}
     </tr>`;
 
   const heatmap = `
@@ -5882,7 +6274,7 @@ function aiBuildMonthly(from, to, targets) {
           <span style="display:inline-block;width:10px;height:10px;outline:2px dashed var(--blue);vertical-align:middle;margin-left:6px"></span> 今月（途中）
         </span>
       </div>
-      <div style="font-size:10px;color:var(--text-muted);margin:-6px 0 8px">月次目標＝年間粗利目標÷12 ／ 「昨」＝前年同月比</div>
+      <div style="font-size:10px;color:var(--text-muted);margin:-6px 0 8px">月次目標＝予算管理表の月別粗利予算（未設定の月は年間目標÷12） ／ 「昨」＝前年同月比</div>
       <div style="overflow-x:auto">
         <table style="width:100%;border-collapse:separate;border-spacing:2px;min-width:900px;font-size:12px">
           <thead><tr>
@@ -5964,18 +6356,22 @@ function aiBuildMonthly(from, to, targets) {
 function aiRenderMonthlyCharts(cd) {
   const { months, grid, targets, totalTarget } = cd;
   const labels = months.map(ym => Number(ym.slice(5))+'月');
-  const cumAch = (rows, monthlyTarget) => {
+  const cumAch = (rows) => {
+    const year = rows.reduce((a,d)=>a+d.target,0);
     let s = 0;
-    return rows.map(d => { if (d.future) return null; s += d.cur.profit; return monthlyTarget>0 ? Math.round(s/(monthlyTarget*12)*1000)/10 : null; });
+    return rows.map(d => { if (d.future) return null; s += d.cur.profit; return year>0 ? Math.round(s/year*1000)/10 : null; });
   };
+  const yearAll = grid.total.reduce((a,d)=>a+d.target,0);
+  let _cumT = 0;
+  const planPace = grid.total.map(d => { _cumT += d.target; return yearAll>0 ? Math.round(_cumT/yearAll*1000)/10 : null; });
   destroyChart('ai-cum');
   const c1 = document.getElementById('ai-chart-cum');
   if (c1) charts['ai-cum'] = new Chart(c1, {
     type:'line',
     data:{ labels, datasets:[
-      { label:'計画ペース', data:months.map((_,i)=>Math.round((i+1)/12*1000)/10), borderColor:'#9CA3AF', borderDash:[5,5], pointRadius:0, borderWidth:1.5, fill:false },
-      ...AI_CATS.map(c => ({ label:c.name, data:cumAch(grid[c.key], (targets[c.key]||0)/12), borderColor:c.color, backgroundColor:c.color, tension:.25, pointRadius:3, borderWidth:2, spanGaps:false })),
-      { label:'合計', data:cumAch(grid.total, totalTarget), borderColor:'#111827', backgroundColor:'#111827', tension:.25, pointRadius:3, borderWidth:3 },
+      { label:'計画ペース', data:planPace, borderColor:'#9CA3AF', borderDash:[5,5], pointRadius:0, borderWidth:1.5, fill:false },
+      ...AI_CATS.map(c => ({ label:c.name, data:cumAch(grid[c.key]), borderColor:c.color, backgroundColor:c.color, tension:.25, pointRadius:3, borderWidth:2, spanGaps:false })),
+      { label:'合計', data:cumAch(grid.total), borderColor:'#111827', backgroundColor:'#111827', tension:.25, pointRadius:3, borderWidth:3 },
     ]},
     options:{ responsive:true, maintainAspectRatio:false,
       plugins:{ legend:{ labels:{ font:{size:10}, boxWidth:10 } }, tooltip:{ callbacks:{ label:ctx=>` ${ctx.dataset.label}: ${ctx.raw}%` } } },
@@ -5987,7 +6383,7 @@ function aiRenderMonthlyCharts(cd) {
     data:{ labels, datasets:[
       { type:'bar', label:'今年度', data:grid.total.map(d=>d.future?null:Math.round(d.cur.profit)), backgroundColor:'#3B82F6' },
       { type:'bar', label:'前年', data:grid.total.map(d=>Math.round(d.prev.profit)), backgroundColor:'#CBD5E1' },
-      { type:'line', label:'月次目標', data:months.map(()=>Math.round(totalTarget)), borderColor:'#DC2626', borderDash:[5,5], pointRadius:0, borderWidth:1.5 },
+      { type:'line', label:'月次目標', data:grid.total.map(d=>Math.round(d.target)), borderColor:'#DC2626', borderDash:[5,5], pointRadius:0, borderWidth:1.5 },
     ]},
     options:{ responsive:true, maintainAspectRatio:false,
       plugins:{ legend:{ labels:{ font:{size:10}, boxWidth:10 } }, tooltip:{ callbacks:{ label:ctx=>` ${ctx.dataset.label}: ¥${Math.round(ctx.raw||0).toLocaleString('ja-JP')}` } } },
@@ -6006,7 +6402,11 @@ function renderAiAnalysis() {
   const cfg = getConfig();
   const { from, to, elapsed } = fyRangeAndElapsed();
   const remainingMonths = 12 - elapsed;
-  const expectedPace = elapsed / 12 * 100;
+  const _fyEndYM = (() => { const y = Number(from.slice(0,4)); return `${y+1}-09`; })();
+  const _yearT = cat => getPeriodTarget(cat, 'profit', from, _fyEndYM);
+  const _sumYear = ['sales','construction','galilei','ec'].reduce((a,c)=>a+_yearT(c),0);
+  const _sumToNow = ['sales','construction','galilei','ec'].reduce((a,c)=>a+getPeriodTarget(c,'profit',from,to),0);
+  const expectedPace = _sumYear > 0 ? _sumToNow / _sumYear * 100 : elapsed / 12 * 100;
   // FY別目標値（今年度のFYを自動判定）
   const _aiST = getAnnualTargets('sales',        from, to);
   const _aiCT = getAnnualTargets('construction', from, to);
@@ -6028,7 +6428,7 @@ function renderAiAnalysis() {
   const ecProfit = ecRows.reduce((a,s)=>a+s.profit,0);
   const ecRev    = ecRows.reduce((a,s)=>a+s.price,0);
   const ecMargin = ecRev>0 ? ecProfit/ecRev*100 : 0;
-  const ecTargetP = _aiET.profitTarget || cfg.annualProfitTarget;
+  const ecTargetP = Math.round(_yearT('ec')) || (_aiET.profitTarget || cfg.annualProfitTarget);
   const ecAchP = ecTargetP>0 ? ecProfit/ecTargetP*100 : 0;
   const ecProfitCurr = ecRows.filter(s=>isYM(s.yearMonth,currYM)).reduce((a,s)=>a+s.profit,0);
   const ecProfitPrev = allSales.filter(s=>isYM(s.yearMonth,prevYM)).reduce((a,s)=>a+s.profit,0);
@@ -6040,7 +6440,7 @@ function renderAiAnalysis() {
   // ---- 営業 ----
   const salesRows = (allSalesData||[]).filter(s=>inRange(s.yearMonth));
   const salesProfit = salesRows.reduce((a,s)=>a+s.profit,0);
-  const salesTargetP = _aiST.profitTarget || cfg.salesAnnualProfitTarget;
+  const salesTargetP = Math.round(_yearT('sales')) || (_aiST.profitTarget || cfg.salesAnnualProfitTarget);
   const salesAchP = salesTargetP>0 ? salesProfit/salesTargetP*100 : 0;
   const salesProfitCurr = salesRows.filter(s=>isYM(s.yearMonth,currYM)).reduce((a,s)=>a+s.profit,0);
   const salesProfitPrev = (allSalesData||[]).filter(s=>isYM(s.yearMonth,prevYM)).reduce((a,s)=>a+s.profit,0);
@@ -6055,7 +6455,7 @@ function renderAiAnalysis() {
   // ---- その他工事 ----
   const constRows = allConstructionData.filter(s=>inRange(s.yearMonth));
   const constProfit = constRows.reduce((a,s)=>a+s.profit,0);
-  const constTargetP = _aiCT.profitTarget || cfg.constructionAnnualProfitTarget;
+  const constTargetP = Math.round(_yearT('construction')) || (_aiCT.profitTarget || cfg.constructionAnnualProfitTarget);
   const constAchP = constTargetP>0 ? constProfit/constTargetP*100 : 0;
   const constProfitCurr = constRows.filter(s=>isYM(s.yearMonth,currYM)).reduce((a,s)=>a+s.profit,0);
   const constProfitPrev = allConstructionData.filter(s=>isYM(s.yearMonth,prevYM)).reduce((a,s)=>a+s.profit,0);
@@ -6073,7 +6473,7 @@ function renderAiAnalysis() {
   const galOutsource = allGalileiOutsource.filter(o=>inRange(o.yearMonthNorm)).reduce((a,o)=>a+o.amount,0);
   const galExpense = allGalileiExpense.filter(e=>inRange(e.yearMonthNorm)).reduce((a,e)=>a+e.parking+e.etc+e.parts+e.disposal,0);
   const galProfit = galRev - galOutsource - galExpense;
-  const galTargetP = _aiGT.profitTarget || cfg.galileiAnnualProfitTarget;
+  const galTargetP = Math.round(_yearT('galilei')) || (_aiGT.profitTarget || cfg.galileiAnnualProfitTarget);
   const galAchP = galTargetP>0 ? galProfit/galTargetP*100 : 0;
   const galOutsourceRatio = galRev>0 ? galOutsource/galRev*100 : 0;
   function galProfitForYM(ym) {
@@ -6542,7 +6942,7 @@ function freeePrepQuote(q) {
       sections.push(cur);
     } else if (cur) cur.amount += l.amount || 0;
   });
-  return { ...q, stores, sections: sections.filter(s => s.store), textNorm: estNorm(texts), topicBigrams: estBigrams(q.subject + ' ' + headings) };
+  return { ...q, stores, sections: sections.filter(s => s.store), textNorm: estNorm(texts), textBigrams: estBigrams(texts), topicBigrams: estBigrams(q.subject + ' ' + headings) };
 }
 
 // 現場1件に対して、最も当てはまる見積を確度付きで返す
@@ -6557,13 +6957,22 @@ function freeeScore(q, s) {
     if (days < -30 || days > 365) return null;          // 施行日が見積日より大きく前・1年以上後は対象外
     if (days >= -7 && days <= 60) sc += 0.2; else if (days <= 180) sc += 0.1;
   }
+  // 店名（物件名）の一致は必須。一致しない見積は、金額や工事内容が近くてもひも付けない
   const sameStore = n => n === prop || (n.length >= 2 && prop.includes(n)) || (prop.length >= 2 && n.includes(prop));
   if (prop && q.stores.some(sameStore)) {
     sc += 0.55;
     // 複数店舗の見積なら、その店舗の区切り部分の金額で比べる
     const sec = q.sections.filter(x => sameStore(x.store));
     if (q.sections.length > 1 && sec.length) { amount = sec.reduce((a, x) => a + x.amount, 0); part = true; }
-  } else if (prop.length >= 3 && q.textNorm.includes(prop)) sc += 0.45;
+  } else if (prop.length >= 3 && q.textNorm.includes(prop)) {
+    sc += 0.5;
+  } else {
+    // 表記ゆれ（「魚魚丸 西尾」「ヴォーノ・イタリア」など）は、物件名の文字の7割以上が見積に含まれていれば一致とみなす
+    const pb = estBigrams(s.property);
+    let hit = 0; pb.forEach(b => { if (q.textBigrams.has(b)) hit++; });
+    if (pb.size >= 2 && hit / pb.size >= 0.7) sc += 0.35;
+    else return null;
+  }
   const base = s.budgetSales || s.actualAmount;
   if (base && amount) { const r = Math.abs(amount - base) / Math.max(amount, base); if (r <= 0.05) sc += 0.25; else if (r <= 0.2) sc += 0.12; }
   const areaKey = estNorm(s.area).replace(/[市区町村]$/, '');
@@ -6573,13 +6982,13 @@ function freeeScore(q, s) {
   if (cb.size) sc += 0.1 * hit / cb.size;
   return { score: sc, amount, part };
 }
-const freeeConf = sc => sc >= 0.7 ? '高' : sc >= 0.45 ? '中' : '低';
+const freeeConf = sc => sc >= 0.8 ? '高' : sc >= 0.6 ? '中' : '低';
 
 // 現場1件に対して、最も当てはまる見積を確度付きで返す
 function freeeBestQuoteFor(s) {
   let best = null;
   freeeQuotes.forEach(q => { const r = freeeScore(q, s); if (r && (!best || r.score > best.score)) best = { q, ...r }; });
-  if (!best || best.score < 0.3) return null;
+  if (!best || best.score < 0.45) return null;
   best.conf = freeeConf(best.score);
   return best;
 }
@@ -7193,6 +7602,7 @@ function refreshAllData() {
     run(() => loadSalesData()),
     run(() => loadConstructionData()),
     run(() => loadGalileiData()),
+    run(() => loadBudgetSheets()),
   ];
   if (galileiLastFyLoaded) tasks.push(run(() => loadGalileiData(true)));
   if (hrmosLoaded && hrmosFilterFrom && hrmosFilterTo) tasks.push(run(() => loadHrmosData(hrmosFilterFrom, hrmosFilterTo)));
@@ -7282,7 +7692,8 @@ document.addEventListener('change', e => {
   } catch(e) {}
 })();
 setPreset('this_month', document.querySelector('.preset-btn[onclick*="this_month"]'));
-refreshAllData();
+// 全端末共通の設定を取り込んでから読み込み開始
+syncSharedConfig().finally(() => refreshAllData());
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
