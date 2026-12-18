@@ -474,6 +474,7 @@ body { font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI',sa
 .cfg-overlay { position:fixed; inset:0; background:rgba(15,23,42,.45); z-index:1000; display:flex; align-items:flex-start; justify-content:center; padding:40px 16px; overflow-y:auto; }
 .cfg-overlay[hidden] { display:none !important; }
 .cfg-dialog { background:var(--surface); border-radius:12px; width:100%; max-width:860px; box-shadow:0 20px 50px rgba(0,0,0,.25); display:flex; flex-direction:column; max-height:calc(100vh - 80px); }
+.cfg-head, .cfg-tabs, .cfg-foot { flex-shrink:0; }
 .cfg-head { display:flex; align-items:center; justify-content:space-between; padding:14px 18px 0; }
 .cfg-title { font-size:15px; font-weight:700; }
 .cfg-x { border:none; background:none; font-size:22px; line-height:1; color:var(--text-muted); cursor:pointer; padding:4px 8px; }
@@ -523,6 +524,14 @@ body { font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI',sa
   .cfg-row-label { padding-top:0; }
   .cfg-pw input[type=password] { width:130px; }
 }
+
+/* ===== 昨対：単月／年度累計の切り替え ===== */
+.yoy-mode { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+.yoy-seg { display:inline-flex; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:3px; }
+.yoy-seg button { border:none; background:none; padding:6px 14px; font-size:12px; font-family:inherit; color:var(--text-secondary); border-radius:6px; cursor:pointer; white-space:nowrap; }
+.yoy-seg button.active { background:var(--surface); color:var(--blue); font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,.08); }
+.yoy-mode-note { font-size:11.5px; color:var(--text-muted); }
+@media(max-width:480px){ .yoy-seg { width:100%; } .yoy-seg button { flex:1; } }
 </style>
 
   <!-- file://制限チェック -->
@@ -1879,6 +1888,14 @@ body { font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic UI',sa
     </div>
 
     <!-- 比較する2つの月（それぞれ単月で指定） -->
+    <!-- 比較のしかた：単月 or 年度累計（10月〜選んだ月） -->
+    <div class="yoy-mode">
+      <div class="yoy-seg" role="tablist">
+        <button type="button" data-m="month" onclick="setYoyMode('month')">単月で比較</button>
+        <button type="button" data-m="cum" onclick="setYoyMode('cum')">年度累計で比較</button>
+      </div>
+      <div id="yoy-mode-note" class="yoy-mode-note"></div>
+    </div>
     <div class="yoy-month-row" style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">
       <div class="table-card" style="flex:1;min-width:160px;padding:10px 14px">
         <input type="month" id="yoy-month-a" class="date-input" style="font-size:14px;font-weight:700;color:var(--blue);width:100%" onchange="if(this.value){document.getElementById('yoy-month-b').value=yoyPrevYM(this.value);}renderYoyPage()">
@@ -3384,6 +3401,8 @@ setTimeout(adjustTabsStickyPosition, 300);
 let yoyCat = 'all';
 let yoyFromYM = '', yoyToYM = '';
 let yoyLabelA = '', yoyLabelB = '';
+let yoyMode = (() => { try { return localStorage.getItem('lm_yoy_mode') || 'month'; } catch(e) { return 'month'; } })();
+function setYoyMode(m) { yoyMode = m; try { localStorage.setItem('lm_yoy_mode', m); } catch(e) {} renderYoyPage(); }
 let yoySelectedMetrics = {}; // {cat: Set of selected keys}
 
 // カテゴリ別の指標定義
@@ -3591,12 +3610,23 @@ function renderYoyPage(){
   if(!aEl || !bEl) return;
   if(!aEl.value){ const n=new Date(); aEl.value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`; }
   if(!bEl.value){ bEl.value=yoyPrevYM(aEl.value); }
-  yoyFromYM=yoyToYM=aEl.value;
-  const toYM=yoyFromYM;
-  const pf=bEl.value, pt=bEl.value;
   const fmtLabel=v=>{ const [y,m]=v.split('-'); return `${y}年${Number(m)}月`; };
-  yoyLabelA=fmtLabel(aEl.value);
-  yoyLabelB=fmtLabel(bEl.value);
+  // 年度の始まり（10月）
+  const fyStartOf=v=>{ const [y,m]=v.split('-').map(Number); return `${m>=10?y:y-1}-10`; };
+  const rangeLabel=(f,t)=>{ if(f===t) return fmtLabel(t); const [fy,fm]=f.split('-'); const [ty,tm]=t.split('-'); return fy===ty ? `${fy}年${Number(fm)}〜${Number(tm)}月` : `${fy}年${Number(fm)}月〜${ty}年${Number(tm)}月`; };
+  const cum = yoyMode==='cum';
+  yoyToYM=aEl.value; yoyFromYM = cum ? fyStartOf(aEl.value) : aEl.value;
+  const toYM=yoyToYM;
+  const pt=bEl.value, pf = cum ? fyStartOf(bEl.value) : bEl.value;
+  // 表の列見出し用（短く2行で）
+  const shortRange=(f,t)=>{ const [fy,fm]=f.split('-').map(Number), [ty,tm]=t.split('-').map(Number); return fy===ty ? `${fy}年${fm}〜${tm}月` : `${fy%100}/${fm}〜${ty%100}/${tm}`; };
+  yoyLabelA=cum ? shortRange(yoyFromYM,toYM)+'<br>累計' : fmtLabel(aEl.value);
+  yoyLabelB=cum ? shortRange(pf,pt)+'<br>累計' : fmtLabel(bEl.value);
+  document.querySelectorAll('.yoy-seg button').forEach(b=>b.classList.toggle('active', b.dataset.m===yoyMode));
+  const note=document.getElementById('yoy-mode-note');
+  if(note) note.innerHTML = cum
+    ? `<b style="color:var(--blue)">${rangeLabel(yoyFromYM,toYM)}</b> の合計と <b>${rangeLabel(pf,pt)}</b> の合計を比較しています（年度は10月始まり）`
+    : `<b style="color:var(--blue)">${fmtLabel(aEl.value)}</b> と <b>${fmtLabel(bEl.value)}</b> の1か月を比較しています`;
 
   let html='';
 
